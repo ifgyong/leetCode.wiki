@@ -40,6 +40,7 @@ B: [3,2,1,4,7]
             return maxN
 
 //第一次比较直接取出最大值
+```
     	    memo = []
             for _ in range(len(A)+1):
                 memo.append([0] * (len(B) + 1))
@@ -50,3 +51,4 @@ B: [3,2,1,4,7]
                         memo[i][j] = memo[i+1][j+1]+1
                         maxN = max(maxN, memo[i][j])
             return maxN
+```
