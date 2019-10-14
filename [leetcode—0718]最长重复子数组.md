@@ -52,3 +52,37 @@ B: [3,2,1,4,7]
                         maxN = max(maxN, memo[i][j])
             return maxN
 ```
+另外一种解法穷举法
+```
+    def findLength(self, A: [int], B: [int]) -> int:
+        if len(A) ==1 and len(B)==1:
+            return A==B
+        elif len(A)==1:
+            if B.__contains__(A[0]):
+                return 1
+            else:
+                return 0
+        elif len(B) == 1:
+            if A.__contains__(B[0]):
+                return 1
+            else:
+                return 0
+        elif len(A)==0 or len(B) == 0:
+            return 0
+        count = 0
+        #a b 长度
+        for i in range(len(A)):
+            for j in range(len(B)):
+                if A[i] == B[j]:
+                    index = 1
+                    while index+i < len(A) and j+index <len(B):
+                        if A[i+index] == B[j+index]:
+                            count = max(count, index)
+                        else:
+                            count = max(count, index)
+                            break
+                        index += 1
+            if count == len(A) or count == len(B):
+                break
+        return count
+```
