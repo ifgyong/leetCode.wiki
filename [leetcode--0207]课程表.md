@@ -5,7 +5,7 @@
 在选修某些课程之前需要一些先修课程。 例如，想要学习课程 0 ，你需要先完成课程 1 ，我们用一个匹配来表示他们: [0,1]
 
 给定课程总量以及它们的先决条件，判断是否可能完成所有课程的学习？
-
+```
 示例 1:
 
 输入: 2, [[1,0]] 
@@ -16,6 +16,8 @@
 输入: 2, [[1,0],[0,1]]
 输出: false
 解释: 总共有 2 门课程。学习课程 1 之前，你需要先完成​课程 0；并且学习课程 0 之前，你还应先完成课程 1。这是不可能的。
+```
+
 说明:
 
 输入的先决条件是由边缘列表表示的图形，而不是邻接矩阵。详情请参见图的表示法。
@@ -26,9 +28,8 @@
 通过 DFS 进行拓扑排序 - 一个关于Coursera的精彩视频教程（21分钟），介绍拓扑排序的基本概念。
 拓扑排序也可以通过 BFS 完成
 
-来源：力扣（LeetCode）
-链接：https://leetcode-cn.com/problems/course-schedule
-著作权归领扣网络所有。商业转载请联系官方授权，非商业转载请注明出处。
+ 链接：https://leetcode-cn.com/problems/course-schedule
+ 
 ### 题解
 
 将课程表转化成图的入度的计算，使用拓扑排序来判断是否有环来判断是否能学习完成。
@@ -36,17 +37,18 @@
 ```
 public boolean canFinish(int numCourses, int[][] prerequisites) {
         if (prerequisites.length == 0)return true;
-        int[][] p = new int[numCourses][numCourses];
+        int[][] p = new int[numCourses][numCourses];//构造邻接表
         int[] d = new int[numCourses];//入度
         for (int i = 0; i < prerequisites.length; i++) {
             int a = prerequisites[i][1];
             int b = prerequisites[i][0];
             //a -> b
             p[a][b] = 1;
-            d[b] ++;
+            d[b] ++;//统计入度
         }
         Stack<Integer> stack = new Stack<>();
         Set<Integer> set = new HashSet<>();
+//先将入度为0的入栈
         for (int i = 0; i < numCourses; i++) {
             if (d[i] == 0)
             {stack.add(i);
@@ -54,11 +56,11 @@ public boolean canFinish(int numCourses, int[][] prerequisites) {
         }
 
         while (stack.size()>0){
-            int i = stack.pop();
+            int i = stack.pop();//出栈
             for (int j = 0; j <numCourses ; j++) {
-                if (p[i][j] == 1){
+                if (p[i][j] == 1){//入度-1
                     p[i][j]=0;
-                    d[j]--;
+                    d[j]--;//入度-1
                     if (d[j] == 0){
                         stack.add(j);
                         set.add(j);
