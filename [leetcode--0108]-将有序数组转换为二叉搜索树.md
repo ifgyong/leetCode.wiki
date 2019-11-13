@@ -17,6 +17,12 @@
 ```
 链接：https://leetcode-cn.com/problems/convert-sorted-array-to-binary-search-tree
 
+### 题解
+
+二叉搜索树性质，左边的比根节点小，右边的比根节点大，则利用二分将数组中间的取出来当做root，mid左边的是root.left，mid右边的是root.right子树，迭代即可。
+
+当l>r则返回null；
+
 ```
 
    public TreeNode sortedArrayToBST(int[] nums) {
